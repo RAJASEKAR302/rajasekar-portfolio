@@ -294,3 +294,17 @@
   left: 0;
 }
 }
+
+.experience-badge {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+  margin: 12px 0;
+}
+
+.experience-badge strong {
+  font-size: 30px;
+  font-weight: 800;
+  color: #000;
+  margin-right: 5px;
+}

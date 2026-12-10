@@ -8,7 +8,7 @@ import './style.css';
 
 const profile = {
   name: 'Rajasekar G', title: 'Full Stack Developer | IoT Engineer', location: 'Chennai, Tamil Nadu, India',
-  email: 'rajasekar.23ec@licet.ac.in', linkedin: 'https://www.linkedin.com/in/rajasekar-g-9a7b4b25b',
+  email: 'rajasekar.23ec@licet.ac.in', linkedin: 'https://www.linkedin.com/in/rajasekar-g-9a784b258',
   github: 'https://github.com/rajasekar302', intro: 'Building scalable applications, smart IoT solutions, and technology that makes an impact.'
 };
 
@@ -235,7 +235,7 @@ function App(){
     </header>
     <main>
       <section className="hero" id="home">
-        <div className="hero-copy"><div className="script">Hello, I'm <span>↘</span></div><h1>Rajasekar G</h1><h2>Full Stack Developer <i>|</i> IoT Engineer</h2><p>{profile.intro}</p><button className="primary-btn" onClick={startTour}><span>◎</span> Explore My World <ArrowRight size={17}/></button><a className="resume-link" href="./rajasekar-g-resume.pdf" download>Download Resume <Download size={14}/></a></div>
+        <div className="hero-copy"><div className="script">Hello, I'm <span>↘</span></div><h1>Rajasekar G</h1><h2>Full Stack Developer <i>|</i> IoT Engineer</h2><div className="experience-badge"><strong>2+</strong> Years of Professional Experience</div><p>{profile.intro}</p><button className="primary-btn" onClick={startTour}><span>◎</span> Explore My World <ArrowRight size={17}/></button><a className="resume-link" href="./rajasekar-g-resume.pdf" download>Download Resume <Download size={14}/></a></div>
         <div className="world-wrap"><World night={night} onSelect={open} tourStep={tourStep} tourArrived={tourArrived} onArrive={arrive} onStartTour={startTour} avatarRef={avatarRef} paused={paused}/><div className="world-hint"><span></span></div><div className="world-caption"></div>
           {currentStop&&tourArrived&&!paused&&<div className="world-tour-card"><div className="tour-card-head"><div className="tour-progress">GUIDED JOURNEY · {tourStep+1} / {TOUR_STOPS.length}</div><button className="tour-end" onClick={()=>{setTourStep(-1);setTourArrived(false);setPaused(false);}}>End tour</button></div><h3>{currentStop.title}</h3><p>{currentStop.body}</p>{currentStop.stack&&<div className="tour-stack">{currentStop.stack}</div>}<ul>{currentStop.points?.map((point,i)=><li key={i}>{point}</li>)}</ul><div className="tour-actions"><button onClick={previousStop} disabled={tourStep===0}><ChevronLeft size={15}/> Previous</button><button onClick={()=>setPaused(true)}><Pause size={14}/> Pause</button><button className="tour-next" onClick={nextStop}>{tourStep===TOUR_STOPS.length-1?'Finish tour':'Next location'} <ChevronRight size={15}/></button></div></div>}
           {currentStop&&(!tourArrived||paused)&&<div className="world-tour-status"><span className="tour-pulse"/>{paused?'Tour paused':`Walking to ${currentStop.label}…`}<button onClick={()=>setPaused(v=>!v)}>{paused?<Play size={14}/>:<Pause size={14}/>} {paused?'Resume':'Pause'}</button><button onClick={()=>setTourStep(-1)}>End tour</button></div>}
