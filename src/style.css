@@ -308,3 +308,10 @@
   color: #000;
   margin-right: 5px;
 }
+
+
+/* Night mode – Experience badge */
+.app.night .experience-badge,
+.app.night .experience-badge strong {
+  color: #fff;
+}
